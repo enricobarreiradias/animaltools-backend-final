@@ -36,11 +36,12 @@ export class AwsS3Service {
     
     this.bucketName = s3Config.name;
 
-    // 5. Inicializar o S3 com as credenciais lidas
+
+    // 5. Inicializar o S3 priorizando o .env
     this.s3 = new S3({
-      accessKeyId: awsGlobalConfig.accessKeyId,
-      secretAccessKey: awsGlobalConfig.secretAccessKey,
-      region: s3Config.region, 
+      accessKeyId: process.env.AWS_ACCESS_KEY_ID || awsGlobalConfig.accessKeyId,
+      secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || awsGlobalConfig.secretAccessKey,
+      region: process.env.AWS_REGION || s3Config.region, 
     });
 
     this.logger.log(`✅ AWS S3 Service inicializado. Bucket: ${this.bucketName}`);
@@ -59,7 +60,7 @@ export class AwsS3Service {
       Key: key, 
       Body: buffer, 
       ContentType: mimetype,
-      ACL: 'public-read', // Permite acesso público ao arquivo
+      // ACL: 'public-read',
     };
 
     try {
@@ -68,7 +69,7 @@ export class AwsS3Service {
       
       this.logger.verbose(`Upload concluído: ${result.Key}`);
       // Retorna a chave que foi usada no upload
-      return result.Key; 
+      return result.Location;
       
     } catch (error) {
       this.logger.error(`Falha no S3 Upload para ${key}:`, error);

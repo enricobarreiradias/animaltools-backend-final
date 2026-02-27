@@ -1,12 +1,11 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ConfigModule, ConfigService } from '@nestjs/config'; // Importe o ConfigService
+import { ConfigModule, ConfigService } from '@nestjs/config'; 
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { APP_INTERCEPTOR } from '@nestjs/core'; 
 import { AuditInterceptor } from './audit/audit.interceptor'; 
 
-import { DentalEvaluationModule } from './dental-evaluation/dental-evaluation.module';
 import { UserModule } from './user/user.module';
 
 import { AnimalModule } from './animal/animal.module';
@@ -31,8 +30,8 @@ import { AuditModule } from './audit/audit.module';
         host: configService.get<string>('DB_HOST', 'localhost'),
         port: configService.get<number>('DB_PORT', 5432),
         username: configService.get<string>('DB_USERNAME', 'postgres'),
-        password: configService.get<string>('DB_PASSWORD', '123456'), // Pega a senha do .env
-        database: configService.get<string>('DB_DATABASE', 'animaltools_db'),
+        password: configService.get<string>('DB_PASSWORD', '12345'),  // Pega a senha do .env 123456
+        database: configService.get<string>('DB_DATABASE', 'animaltools'), //animaltools_db
         entities: [__dirname + '/../../**/*.entity{.ts,.js}'],
         autoLoadEntities: true,
         synchronize: true, // Use false + migrations em produção real no futuro
@@ -50,7 +49,6 @@ import { AuditModule } from './audit/audit.module';
     UserModule,
     AnimalModule,
     EvaluationModule,
-    DentalEvaluationModule,
     AuditModule,
   ],
   controllers: [],

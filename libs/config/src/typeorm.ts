@@ -2,12 +2,12 @@ import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import pgConfig from './pg';
 
 // --- Importações das Entidades ---
-import { User } from '@lib/data/entities/animaltools/user.entity';
-import { Animal } from '@app/data/entities/animaltools/animal.entity';
-import { DentalEvaluation } from '@lib/data/entities/animaltools/dental-evaluation.entity';
-import { Media } from '@app/data/entities/animaltools/media.entity';
-import { ToothEvaluation } from '@app/data/entities/animaltools/tooth-evaluation.entity';
-import { AuditLog } from '@app/data/entities/animaltools/audit-log.entity';
+import { User } from '../../data/src/entities/user.entity';
+import { Animal } from '../../data/src/entities/animal.entity';
+import { DentalEvaluation } from '../../data/src/entities/dental-evaluation.entity';
+import { Media } from '../../data/src/entities/media.entity';
+import { ToothEvaluation } from '../../data/src/entities/tooth-evaluation.entity';
+import { AuditLog } from '../../data/src/entities/audit-log.entity';
 
 // LISTA DE ENTIDADES COMPLETA
 const animaltoolsEntities = [
@@ -20,6 +20,8 @@ const animaltoolsEntities = [
 ];
 
 const animaltoolsDbConfig = pgConfig('animaltools');
+
+console.log('🕵️ SENHA QUE O NEST ESTÁ USANDO:', process.env.DB_PASSWORD || animaltoolsDbConfig.password);
 
 export const animaltoolsTypeOrmConfig: TypeOrmModuleOptions = {
   type: 'postgres',
